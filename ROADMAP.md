@@ -1,37 +1,81 @@
 # Roadmap — emolysis/.github
 
-## Honest assessment (2026-10-12)
+## Honest assessment (2026-12-02)
 
-Fresh scaffold, not yet pushed. The organization profile, default issue forms, pull
-request template, security policy and contributing guide are written and pass the gate.
-The reusable `emo check` workflow and its starter workflow are a preview only: the
-emolysis CLI is not published, so the workflow stops at its preview guard. Nothing here
-has run on GitHub yet; the files are checked locally with actionlint, shellcheck and
-`scripts/check.py`.
+Checked on 2026-12-02 against `main` at `3073f4b`.
+
+- The repository is live: three pull requests are merged (#1, #2, #3), none is open, there
+  are no open issues and no tags. `main` is not protected (the branch protection lookup
+  returns "Branch not protected").
+- `task gate` is green: lint (actionlint with shellcheck, YAML and JSON parse,
+  whitespace, ruff), the structural checks in `scripts/check.py` (37 functions), and
+  53 pytest cases from 32 test functions in `tests/test_check.py`.
+- Content in place: 3 issue forms (bug, feature, agent task) plus `config.yml`, one pull
+  request template, `SECURITY.md`, `CONTRIBUTING.md`, the profile with its banner, 5
+  workflows in `.github/workflows/` (`ci.yml`, `claude-review.yml`, `claude.yml`,
+  `emolysis-checks.yml`, `labels.yml`) and one starter workflow. `.github/labels.yml`
+  lists 7 labels; all 7 exist in this repository (13 labels in total).
+- Runs on `main`: 21 in the listing. CI succeeded 7 of 7. The Labels workflow succeeded
+  2 of 2. The CodeQL runs (code scanning default setup, languages `actions` and `python`,
+  weekly) succeeded 11 times and failed to start once: run 43095783330, 2026-11-11,
+  `startup_failure`, with no jobs listed. The latest CodeQL run, 2026-11-26, succeeded.
+  The cause of the failed start is not verified.
+- The reusable `emolysis-checks.yml` workflow (inputs `path`, `platform`,
+  `emolysis-version`; secret `token`) and its starter workflow stay a preview with the
+  guard on (`EMOLYSIS_CHECKS_AVAILABLE: "false"`, enforced by `task gate`). The
+  standalone `emo` command and a CLI package with `emo check` and `emo --version` are
+  not yet available, unchanged since 2026-11-10. The workflow has never run against a
+  real project.
+- Status wording is inconsistent. `README.md` and `AGENTS.md` say Emolysis is in public
+  beta for macOS. The Status section of `profile/README.md` on `main` still says "In
+  private development. Nothing is released yet". Commit `3073f4b` of 2026-11-10 restored
+  that text after pull request #3 had replaced it.
+- Private vulnerability reporting is enabled on this repository. The organization-wide
+  setting is not verified. Whether the Claude workflows work on pull requests is not
+  verified: they have no run on `main`.
 
 ## Current focus
 
-Get this repository live so the organization profile and the default issue and pull
-request templates apply to every repository.
+1. Make the profile Status section say what `README.md` and `AGENTS.md` say: public
+   beta, with the CLI as a package and `emo` on the PATH "not yet available".
+2. Protect `main` with the CI job `gate` as the required status check, and add the
+   `ci-docs.yml` twin so documentation-only changes can still satisfy it.
+3. Find out why the CodeQL run of 2026-11-11 had a `startup_failure` and whether it
+   recurs.
 
 ## Gaps
 
+- The profile Status section contradicts `README.md` and `AGENTS.md` (see Current focus 1).
+- `main` has no branch protection and no required `gate` check.
+- No `ci-docs.yml` twin of the required check for documentation-only changes.
+- CodeQL `startup_failure` on 2026-11-11: cause not verified.
 - `emolysis-checks.yml` is gated off (`EMOLYSIS_CHECKS_AVAILABLE: "false"`, enforced by
-  `task gate`). Turn it on in the release that publishes the emolysis CLI, together with
-  working `emo check` and `emo --version`; both are planned, neither exists yet.
+  `task gate`). Turn it on in the release that publishes the emolysis CLI with working
+  `emo check` and `emo --version`; neither is available yet.
 - No end-to-end test of the reusable workflow: needs a published CLI and a small sample
   project that calls it from another repository.
 - No release tags. The starter workflow calls `@main`; tag `v0` (and move it per
   release) once the workflow is usable.
-- Private vulnerability reporting has to be enabled in the organization settings for
-  public repositories before `SECURITY.md` works as written.
+- Private vulnerability reporting for the organization's other public repositories: not
+  verified.
 - Labels from `.github/labels.yml` are applied per repository by its Labels workflow;
   repositories created later need it too, or the same labels set as organization
-  defaults.
-- The profile has no logo or banner yet.
+  defaults. Other repositories: not verified.
+- `emo token create` does not exist, so a repository owner has to create the machine
+  token for the `token` secret by hand.
 
 ## Done
 
+- 2026-12-02: `ROADMAP.md` refreshed to what was checked that day.
+- 2026-11-10: pull request #3: `README.md` and `AGENTS.md` say "public beta for macOS"
+  in place of "in private development"; the profile change was undone by commit
+  `3073f4b` the same day (see Gaps).
+- 2026-10-23: pull request #2: a draft pull request runs its checks when marked ready for
+  review; `scripts/check.py` refuses a workflow that skips drafts without that trigger.
+- 2026-10-21: pull request #1: profile with banner and the positioning "An entire data
+  team. One download."; the reusable workflow takes an optional `token` secret; Claude
+  review runs once per pull request, CI cancels superseded runs; the `review` label;
+  CodeQL default setup configured.
 - 2026-10-12: scaffold: profile, issue forms (bug, feature, agent task), pull request
   template, `SECURITY.md`, `CONTRIBUTING.md`, preview reusable workflow and starter
   workflow, CI, Claude workflows, `task gate`.
