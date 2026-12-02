@@ -2,6 +2,12 @@
 
 Newest entry first. Format: `standards/devlog.md` in emolysis/rules (private).
 
+## 2026-12-02 · docs: ROADMAP says what is true on 2026-12-02 (green)
+
+- Landed: `ROADMAP.md` assessment, focus, gaps and done list rewritten from what was read and run on 2026-12-02. Findings: the profile Status section on `main` still says "In private development. Nothing is released yet" while `README.md` and `AGENTS.md` say public beta (commit `3073f4b` restored the old text); `main` is not protected; one CodeQL run (2026-11-11) had a `startup_failure`, the latest (2026-11-26) succeeded, cause not verified.
+- Numbers: 3 merged pull requests, 0 open; 3 issue forms, 5 workflows, 1 starter; 37 functions in `scripts/check.py`; 53 tests; 21 runs on `main`, 1 failed to start.
+- Still open: the profile Status text; branch protection with `gate` and the `ci-docs.yml` twin; the CodeQL startup failure; the preview guard comes off with the release that publishes `emo check` and `emo --version`.
+
 ## 2026-11-10 · profile: the status line says public beta (green)
 
 - Landed: `profile/README.md`, `README.md` and `AGENTS.md` say "public beta for macOS, free with your own model key" in place of "in private development, nothing is released yet", as the founder's decision of 2026-11-08 (D31) sets the status label. The profile keeps "not yet available" for the CLI as a package, `emo` on the PATH and paid plans, and names the website without linking it (links stay on github.com/emolysis). The reusable `emo check` workflow and its starter keep their preview guard: the standalone CLI is still not published.
