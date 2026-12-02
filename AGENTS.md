@@ -77,5 +77,5 @@ prompts go to the model provider the user chooses.
 | `task setup` | Fetch the pinned tools (actionlint, shellcheck, ruff, PyYAML, pytest) into the uv cache. Idempotent. |
 | `task gate` | Everything CI checks, non-mutating: `lint` then `test`. |
 | `task lint` | actionlint (with shellcheck) on every workflow and starter workflow, YAML and JSON parse, whitespace, ruff on `scripts/` and `tests/`. |
-| `task test` | Structural checks: issue forms and their labels, the CI `gate` job, starter workflow properties, the reusable workflow's preview guard and inputs vs docs, required files, link and email hygiene; then pytest on `tests/`. |
+| `task test` | Structural checks: issue forms and their labels, the CI `gate` job, starter workflow properties, the reusable workflow's preview guard and inputs vs docs, required files, the profile's images and status, link and email hygiene; then pytest on `tests/`. |
 | `task fmt` | Fix whitespace in place and format `scripts/` and `tests/`. |

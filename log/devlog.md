@@ -2,6 +2,12 @@
 
 Newest entry first. Format: `standards/devlog.md` in emolysis/rules (private).
 
+## 2026-12-02 · profile: the status says public beta again, and a check holds it (green)
+
+- Landed: the Status section of `profile/README.md` carries the words of pull request #3 again ("Public beta for macOS, free with your own model key…"). Since commit `3073f4b` of 2026-11-10 it had said "In private development. Nothing is released yet". `check_profile_status` in `scripts/check.py` fails `task test` when the profile has no Status section or the section lacks the status label that `AGENTS.md` says; `tests/test_check.py` covers it. `ROADMAP.md` follows.
+- Numbers: one section of four lines; one check; `task gate` green with 60 tests (36 test functions).
+- Still open: where commit `3073f4b` took the older text from; the profile, `README.md` and `AGENTS.md` name macOS only.
+
 ## 2026-12-02 · docs: ROADMAP says what is true on 2026-12-02 (green)
 
 - Landed: `ROADMAP.md` assessment, focus, gaps and done list rewritten from what was read and run on 2026-12-02. Findings: the profile Status section on `main` still says "In private development. Nothing is released yet" while `README.md` and `AGENTS.md` say public beta (commit `3073f4b` restored the old text); `main` is not protected; one CodeQL run (2026-11-11) had a `startup_failure`, the latest (2026-11-26) succeeded, cause not verified.

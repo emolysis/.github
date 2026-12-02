@@ -8,8 +8,8 @@ Checked on 2026-12-02 against `main` at `3073f4b`.
   are no open issues and no tags. `main` is not protected (the branch protection lookup
   returns "Branch not protected").
 - `task gate` is green: lint (actionlint with shellcheck, YAML and JSON parse,
-  whitespace, ruff), the structural checks in `scripts/check.py` (37 functions), and
-  53 pytest cases from 32 test functions in `tests/test_check.py`.
+  whitespace, ruff), the structural checks in `scripts/check.py` (40 functions), and
+  60 pytest cases from 36 test functions in `tests/test_check.py`.
 - Content in place: 3 issue forms (bug, feature, agent task) plus `config.yml`, one pull
   request template, `SECURITY.md`, `CONTRIBUTING.md`, the profile with its banner, 5
   workflows in `.github/workflows/` (`ci.yml`, `claude-review.yml`, `claude.yml`,
@@ -26,18 +26,21 @@ Checked on 2026-12-02 against `main` at `3073f4b`.
   standalone `emo` command and a CLI package with `emo check` and `emo --version` are
   not yet available, unchanged since 2026-11-10. The workflow has never run against a
   real project.
-- Status wording is inconsistent. `README.md` and `AGENTS.md` say Emolysis is in public
-  beta for macOS. The Status section of `profile/README.md` on `main` still says "In
-  private development. Nothing is released yet". Commit `3073f4b` of 2026-11-10 restored
-  that text after pull request #3 had replaced it.
+- Status wording agrees again. `README.md`, `AGENTS.md` and the Status section of
+  `profile/README.md` say Emolysis is in public beta for macOS. From 2026-11-10 to
+  2026-12-02 the profile said "In private development. Nothing is released yet": commit
+  `3073f4b` had put that text back after pull request #3 replaced it. `task test` now
+  fails when the profile's Status section does not carry the status label `AGENTS.md`
+  says. Where the older text came from, and whether it can come back the same way, is
+  not verified.
 - Private vulnerability reporting is enabled on this repository. The organization-wide
   setting is not verified. Whether the Claude workflows work on pull requests is not
   verified: they have no run on `main`.
 
 ## Current focus
 
-1. Make the profile Status section say what `README.md` and `AGENTS.md` say: public
-   beta, with the CLI as a package and `emo` on the PATH "not yet available".
+1. Find where commit `3073f4b` took the older profile text from, so the same source
+   cannot put it back.
 2. Protect `main` with the CI job `gate` as the required status check, and add the
    `ci-docs.yml` twin so documentation-only changes can still satisfy it.
 3. Find out why the CodeQL run of 2026-11-11 had a `startup_failure` and whether it
@@ -45,7 +48,7 @@ Checked on 2026-12-02 against `main` at `3073f4b`.
 
 ## Gaps
 
-- The profile Status section contradicts `README.md` and `AGENTS.md` (see Current focus 1).
+- The source of the older profile text of commit `3073f4b` is not known (see Current focus 1).
 - `main` has no branch protection and no required `gate` check.
 - No `ci-docs.yml` twin of the required check for documentation-only changes.
 - CodeQL `startup_failure` on 2026-11-11: cause not verified.
@@ -66,6 +69,9 @@ Checked on 2026-12-02 against `main` at `3073f4b`.
 
 ## Done
 
+- 2026-12-02: the profile's Status section says "Public beta for macOS" again, the words
+  of pull request #3; `check_profile_status` in `scripts/check.py` holds it to the status
+  label `AGENTS.md` says.
 - 2026-12-02: `ROADMAP.md` refreshed to what was checked that day.
 - 2026-11-10: pull request #3: `README.md` and `AGENTS.md` say "public beta for macOS"
   in place of "in private development"; the profile change was undone by commit
