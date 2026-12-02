@@ -8,7 +8,7 @@ Subcommands:
   fmt   fix whitespace in place (LF line endings, no trailing whitespace, one final newline)
   lint  parse every YAML and JSON file and check whitespace (non-mutating)
   test  structural checks: issue forms, CI, workflow templates, the reusable workflow, docs,
-        profile images
+        profile images, the profile's status
 
 Exits 1 and prints one line per problem when a check fails.
 """
@@ -608,6 +608,40 @@ def check_profile_images() -> Problems:
     return profile_image_problems(PROFILE_README, readme.read_text(encoding="utf-8"), size_of)
 
 
+PROFILE_STATUS_HEADING = "### Status"
+STATUS_LABEL = "public beta"
+
+
+def profile_status(text: str) -> str | None:
+    """The text of the profile's Status section, or None when it has none."""
+    lines = text.split("\n")
+    if PROFILE_STATUS_HEADING not in lines:
+        return None
+    start = lines.index(PROFILE_STATUS_HEADING) + 1
+    end = next((i for i in range(start, len(lines)) if lines[i].startswith("#")), len(lines))
+    return "\n".join(lines[start:end])
+
+
+def profile_status_problems(path: Path, profile: str, agents: str) -> Problems:
+    """The profile's Status section says the status label that AGENTS.md says."""
+    status = profile_status(profile)
+    if status is None:
+        return [f"{path}: no '{PROFILE_STATUS_HEADING}' section"]
+    if STATUS_LABEL in agents.lower() and STATUS_LABEL not in status.lower():
+        return [f"{path}: Status does not say '{STATUS_LABEL}', which AGENTS.md says"]
+    return []
+
+
+def check_profile_status() -> Problems:
+    readme = ROOT / PROFILE_README
+    agents = ROOT / "AGENTS.md"
+    if not readme.is_file() or not agents.is_file():
+        return []
+    return profile_status_problems(
+        PROFILE_README, readme.read_text(encoding="utf-8"), agents.read_text(encoding="utf-8")
+    )
+
+
 def check_public_hygiene() -> Problems:
     problems: Problems = []
     for path in text_files():
@@ -629,6 +663,7 @@ TESTS: list[Callable[[], Problems]] = [
     check_reusable_workflow,
     check_workflow_templates,
     check_profile_images,
+    check_profile_status,
     check_public_hygiene,
 ]
 

@@ -314,6 +314,42 @@ def test_profile_image_problem(line: str, message: str) -> None:
     assert message in problem
 
 
+# --- the profile's status says what AGENTS.md says ----------------------------------------
+
+
+AGENTS_BETA = "It is in public beta for macOS.\n"
+
+
+def profile_with(status: str) -> str:
+    return f"# Emolysis\n\n### Status\n\n{status}\n\n### Public repositories\n\n- x\n"
+
+
+def test_profile_status_ok() -> None:
+    profile = profile_with("Public beta for macOS, free with your own model key.")
+    assert check.profile_status_problems(P, profile, AGENTS_BETA) == []
+
+
+def test_profile_status_is_not_checked_without_the_label_in_agents() -> None:
+    assert check.profile_status_problems(P, profile_with("Anything."), "No label here.\n") == []
+
+
+@pytest.mark.parametrize(
+    ("profile", "message"),
+    [
+        (profile_with("In private development. Nothing is released yet."), "does not say"),
+        ("# Emolysis\n\nPublic beta, under no Status heading.\n", "no '### Status'"),
+        (profile_with("Soon.") + "\nPublic beta, after the section.\n", "does not say"),
+    ],
+)
+def test_profile_status_problem(profile: str, message: str) -> None:
+    [problem] = check.profile_status_problems(P, profile, AGENTS_BETA)
+    assert message in problem
+
+
+def test_the_profile_of_this_repository_says_the_status() -> None:
+    assert check.check_profile_status() == []
+
+
 # --- the reusable workflow's secrets -----------------------------------------------------
 
 
