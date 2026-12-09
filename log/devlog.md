@@ -2,6 +2,12 @@
 
 Newest entry first. Format: `standards/devlog.md` in emolysis/rules (private).
 
+## 2026-12-09 · profile: the status restored a second time (green)
+
+- Landed: the Status section of `profile/README.md` carries the words of pull request #3 again. Commit `444595c` of 2026-12-05 had put the older text back ("In private development. Nothing is released yet"), as commit `3073f4b` did on 2026-11-10. `check_profile_status` caught it: CI run 18 on `main` failed at `gate` the same minute. `ROADMAP.md` follows.
+- Numbers: one section of four lines; `main` was red from 2026-12-05 20:46 UTC to this change; `task gate` green with 60 tests.
+- Still open: the source of the older text lies outside this repository and is unchanged, so it can come back with its next run.
+
 ## 2026-12-02 · profile: the status says public beta again, and a check holds it (green)
 
 - Landed: the Status section of `profile/README.md` carries the words of pull request #3 again ("Public beta for macOS, free with your own model key…"). Since commit `3073f4b` of 2026-11-10 it had said "In private development. Nothing is released yet". `check_profile_status` in `scripts/check.py` fails `task test` when the profile has no Status section or the section lacks the status label that `AGENTS.md` says; `tests/test_check.py` covers it. `ROADMAP.md` follows.

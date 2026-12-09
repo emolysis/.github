@@ -31,8 +31,10 @@ Checked on 2026-12-02 against `main` at `3073f4b`.
   2026-12-02 the profile said "In private development. Nothing is released yet": commit
   `3073f4b` had put that text back after pull request #3 replaced it. `task test` now
   fails when the profile's Status section does not carry the status label `AGENTS.md`
-  says. Where the older text came from, and whether it can come back the same way, is
-  not verified.
+  says. It came back the same way once more: commit `444595c` of 2026-12-05 put the
+  older text back, the check turned CI on `main` red (run 18), and the words of pull
+  request #3 were restored on 2026-12-09. The source of the older text lies outside this
+  repository and is unchanged, so it can come back again.
 - Private vulnerability reporting is enabled on this repository. The organization-wide
   setting is not verified. Whether the Claude workflows work on pull requests is not
   verified: they have no run on `main`.
@@ -69,6 +71,8 @@ Checked on 2026-12-02 against `main` at `3073f4b`.
 
 ## Done
 
+- 2026-12-09: the profile's Status section restored a second time, after commit `444595c`
+  of 2026-12-05 had put the older text back and the status check had turned `main` red.
 - 2026-12-02: the profile's Status section says "Public beta for macOS" again, the words
   of pull request #3; `check_profile_status` in `scripts/check.py` holds it to the status
   label `AGENTS.md` says.
